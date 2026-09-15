@@ -1,0 +1,539 @@
+Document purpose
+
+This document consolidates the entire project discussion from the working session into a structured brief. It captures the stated problem, current-state limitations, proposed MVP concepts, operating-model options, customer scenarios, decision-authority questions, analytics and governance requirements, explicit asks, ownership discussed in the meeting, and unresolved design questions.
+
+Contents
+
+1. Project definition and objective
+
+2. Why the project exists
+
+3. Working-session objectives
+
+4. Current state
+
+5. The two problems being solved
+
+6. Customer funnel and eligible population
+
+7. Future intake trigger
+
+8. Existing informal escalation model
+
+9. Proposed rapid-response squad
+
+10. Scalable future-state super agent
+
+11. Decision authority
+
+12. Three customer scenarios
+
+13. Real-time spend use case
+
+14. Rebill and dispute scenarios
+
+15. Patient-zero detection
+
+16. From one-off resolution to systemic change
+
+17. Search & Rescue reuse
+
+18. Analytics and leading indicators
+
+19. Scorecard and monitoring
+
+20. Pilot options
+
+21. Risk bounding
+
+22. Legal, compliance and governance
+
+23. Existing models to reuse
+
+24. Explicit workstreams and asks
+
+25. Unresolved questions
+
+26. End-to-end future-state flow
+
+27. Bottom line
+
+1. Project definition and objective
+
+The transcript does not state a formal project name. The work is an escalation and intervention redesign initially scoped as an MVP in Fraud and Disputes.
+
+The intended outcome is to identify customers whose outcomes appear wrong, unreasonable, or unintended even when existing policy or process may technically have been followed; get those cases to people with sufficient judgment and authority quickly enough to matter; resolve the immediate customer issue; and use those cases to identify broader policy or process defects.
+
+The project is broader than creating an escalation team. It combines an intake and funnel redesign, a rapid-resolution operating model, delegated decision authority, analytics and pattern detection, and a feedback loop into policy, process, tooling, and proactive remediation.
+
+2. Why the project exists
+
+The project originated from a challenge from Strauss to rethink the escalation space. The group had seen multiple customer situations reach senior executives or complaint channels where the retrospective reaction was that a different decision likely would have been made if the case had reached the right person, at the right level, at the right time.
+
+In some examples, the implication was broader than the individual customer: the organization might also have changed the underlying policy after seeing the case.
+
+Sarah and her leadership team had already been shown the initial thinking. The transcript states that there was some alignment on the problem statement and on starting with an MVP in Fraud and Disputes.
+
+The aligned problem statement was that customers sometimes experience unwanted or unintended outcomes created by policy or process. Some then progress to Tier 3, executive, or regulatory channels and experience a loss of trust. The visible escalations were viewed as potentially only the tip of the iceberg because other customers may experience the same underlying issue without reaching senior escalation channels.
+
+The aspiration is therefore to create a mechanism that can detect these situations, intervene for the affected customer, and determine whether the case reveals a broader systemic problem.
+
+3. Working-session objectives
+
+The meeting set out to move from a general problem statement toward a concrete operating model.
+
+Align foundationally on what the organization wants to do for customers.
+
+Get specific about what should actually be created and begin aligning on guiding principles.
+
+Assign ownership of the major components of the work.
+
+Answer enough of the key design questions for workstream owners to begin building the next version.
+
+Carson added a practical objective: leave the session with an imperfect but plausible version of how the model could work, then determine whether it could be stood up for a small number of agents, a larger population, or another scale. The initial answer did not have to be perfect; it needed to be concrete enough to test.
+
+4. Current state
+
+An important discovery was that the original idea of giving agents a way to mark a problem as unresolved and send it for back-office investigation already partially exists.
+
+Phone agents can flag something as not resolved on the call and submit it for additional case research.
+
+The meaning of resolved is ambiguous. An agent may consider a call resolved because they explained why a customer was rebilled even though the customer still believes the outcome is wrong.
+
+A call may also be treated as resolved because the agent told the customer which documents must be submitted, even when the customer cannot satisfy the requirement and remains stuck.
+
+The back-office process was described as operating on roughly a one- to two-week response model, while some situations are much more urgent, including customers stuck at an airport, hotel, or in another country.
+
+Review is currently oriented toward whether policy was followed, rather than independently asking whether the outcome itself is appropriate.
+
+Reviewers have limited data visibility and limited ability to change customer outcomes except where an upstream mistake is identified.
+
+The meeting separated ordinary process improvement, such as reporting, staffing and SLA work, from a more ambitious model capable of identifying and resolving qualifying situations in or near real time, potentially 24/7.
+
+5. The two problems being solved
+
+5.1 Funnel problem
+
+The funnel problem is how the right customer gets identified and routed into the special process at all.
+
+Existing escalation triggers do not necessarily capture the situation where an agent recognizes that the facts simply do not make sense, or where policy may technically support an outcome but the agent believes the result is wrong. The project therefore needs to determine where the eligible population begins, what signals identify it, and how cases should enter the special process.
+
+5.2 Resolution and decisioning problem
+
+Once a case reaches the special process, the second problem is who reviews it, what information they can access, how quickly they must act, what judgment they are expected to apply, what authority they have, and which actions they can technically execute.
+
+The Apple Pay/Vietnam example illustrated why both problems matter. A customer repeatedly said they had never been in Vietnam, while the existing evidence and policy logic supported a rebill because the transaction appeared to involve Apple Pay. The issue was not simply a failure to execute existing policy; the existing assumptions themselves may have been wrong. The customer therefore needed a mechanism for a genuine second look even though the initial decision could be defended under the existing rule set.
+
+6. Customer funnel and eligible population
+
+The meeting repeatedly referenced two rough populations: a larger Famous or Tier 2 population of roughly 35,000 to 36,000 and an FDIR population around 1,000. These were used directionally in the discussion and were not presented as a finalized sizing analysis.
+
+Only a small portion of Tier 2 interactions become additional back-office research cases. One speaker estimated that the submitted population was around 2.5 percent.
+
+The group questioned whether starting only from the roughly 1,000 FDIR cases would miss exactly the cases the project is trying to capture, because some customers are considered resolved even though the underlying outcome remains unacceptable or impossible for the customer to fix.
+
+One option is to start with the roughly 1,000 FDIR cases, identify the most important subset, and solve those first.
+
+Another option is to screen the larger 35,000 to 36,000 Tier 2 or Famous population because urgent restriction and documentation problems may never reach FDIR today.
+
+The final answer may be an overlap or combination of both populations rather than a clean choice between them.
+
+Examples of missed cases included restricted customers who cannot produce the exact required documentation because of legitimate circumstances, such as using a fintech bank, living with parents and lacking a utility statement, or having documentation that the existing policy will not accept. These cases may theoretically be eligible for escalation but often remain at Famous with the message that the restriction will remain until the requested documents are provided.
+
+The eligible population was therefore explicitly left as an analytical question. Proposed inputs included Tier 2 information, complaint subdrivers, facts about the customer and call, and Tier 3 cases where the outcome was eventually changed.
+
+7. Future intake trigger
+
+Frontline agents already have multiple Tier 2 escalation triggers; nine were referenced in the meeting. The group questioned whether those triggers adequately capture cases where the central signal is simply that the situation does not make sense.
+
+A future-state concept was an explicit additional route or button for cases where the policy or process itself appears to be getting in the way of a reasonable outcome. The meeting informally described this as a this-sounds-crazy type of trigger.
+
+That trigger could allow a qualifying case to jump the normal queue and receive special review. The idea was discussed more as a longer-term funnel enhancement than as an absolute prerequisite for launching the first pilot.
+
+8. Existing informal escalation model
+
+The organization already has an informal mechanism that resembles part of the desired future state.
+
+Agents and unit managers sometimes elevate unusual authentication or restriction situations into a Slack channel.
+
+The channel includes OSS and various intent leaders.
+
+Cases are raised when normal operations cannot resolve the situation.
+
+The process is not standardized, and some agents demonstrate more judgment or initiative than others in escalating unusual cases.
+
+The proposed MVP is therefore partly an attempt to systematize a behavior that currently depends on individual judgment and informal escalation rather than a consistent operating model.
+
+9. Proposed rapid-response squad
+
+The group repeatedly converged on an initial multi-disciplinary squad rather than assuming a single individual could possess all of the necessary knowledge.
+
+Complicated cases can require expertise across authentication and offline-document processes, fraud and risk implications, operations, investigation, intent or policy knowledge, and analysis of how the account reached its current state.
+
+The existing Slack model was cited as evidence that multiple experts can collectively solve cases that would be difficult for one person. Each expert contributes part of the story until a defensible decision becomes possible.
+
+The meeting used a fire-department analogy for an initial operating model: designated experts would rotate into a live lane during specific shifts and jointly respond to incoming cases.
+
+Roles explicitly mentioned included BAs, intent personnel, investigators, Linkers, and operations personnel.
+
+The exact composition was not finalized.
+
+A major concern is the difficulty and cost of having high-seniority experts, particularly BAs, available at all hours.
+
+For that reason, the squad was discussed primarily as an early learning mechanism and bridge to a scalable model rather than necessarily the permanent end-state organization.
+
+10. Scalable future-state super agent
+
+A longer-term concept is a more scalable individual or smaller operating unit described as a super agent or Linker-like role.
+
+This person would be trainable and operationalizable at scale, with the data, access, tooling and delegated authority required to resolve a meaningful share of cases without assembling a senior multi-disciplinary committee each time.
+
+The meeting explicitly considered whether such an operating model could eventually be delivered economically, potentially including offshore staffing, with coverage such as 18x5 or ultimately 24x7 depending on actual customer need.
+
+Some cases would still have to escalate to senior experts. However, senior experts should ideally spend more of their time changing policies and systems that affect thousands of customers rather than repeatedly solving individual cases.
+
+A key mandate for the initial squad was therefore to determine what would need to become true for the squad to no longer be necessary. This includes identifying the data, access, tooling, decision rules, authority levels and operational capabilities that can eventually be pushed down to a more scalable population.
+
+11. Decision authority
+
+The project cannot work solely by reviewing cases faster. The receiving person or team must be able to change the outcome when appropriate.
+
+The group discussed creating levels of delegated authority. A more senior or cross-functional group could initially handle ambiguous decisions, then use repeated decisions to build enough case law and evidence to delegate narrower, lower-risk decisions to a more scalable population.
+
+Potential actions discussed included reversing rebills.
+
+Authentication or restriction outcomes may need to be altered in some cases.
+
+A customer may need temporary ability to transact while the underlying issue is investigated.
+
+Different actions have different fraud, financial, credit, operational and reputational risks, so authority levels are expected to vary by action and case type.
+
+12. Three customer scenarios
+
+The meeting ultimately organized much of the problem around three broad customer scenarios.
+
+12.1 Customer is trying to spend
+
+This was treated as the clearest real-time or 24/7 need.
+
+The customer may already be a legitimate customer but is currently unable to transact, potentially while traveling or stranded.
+
+The fraud risk can still be high, but the group discussed whether risk could be bounded through narrow temporary permissions or limited actions.
+
+12.2 Customer is trying to become or use an account but is stuck in authentication, onboarding, or restriction requirements
+
+This can involve high risk and may require more investigation and specialist knowledge.
+
+It was generally viewed as less time-sensitive than an existing customer who currently cannot spend, although the customer experience can still be poor.
+
+12.3 Customer disagrees with a fraud, dispute, or rebill outcome
+
+These cases generally do not require minute-by-minute resolution but do require a reliable second-look mechanism.
+
+The financial exposure is more explicit or bounded than some account-access decisions.
+
+FDIR and specialized fraud or dispute agents were discussed as logical populations for this type of review.
+
+The group concluded that these scenarios likely require different decision frameworks and may require different people because their urgency, risks, and remediation mechanics differ materially.
+
+13. Real-time spend use case
+
+The customer who is already a customer but cannot spend was the use case most consistently associated with truly real-time service.
+
+An example was a customer stranded outside the country whose account is restricted and who cannot satisfy the required documentation or authentication process. The meeting explored whether a specially empowered agent could temporarily lift a restriction or otherwise allow enough activity for the customer to get home, then route the case for deeper review afterward.
+
+The meeting also identified significant technical limitations in the current environment.
+
+A7 may allow use of the card, but the transcript indicates that the current capability cannot necessarily enforce fine-grained limits such as exactly a certain dollar amount or a certain number of transactions.
+
+If a transaction was already declined, Capital One cannot simply approve that same merchant attempt after the fact; the merchant has to attempt the transaction again.
+
+Even after one restriction is lifted, another control could cause the next transaction to decline or place a new restriction.
+
+The group explicitly cautioned against promising a fully functioning near-term solution before the technical mechanics are understood.
+
+14. Rebill and dispute scenarios
+
+FDIR already has some ability to reverse rebills, and the meeting stated that frontline agents also technically have some rebill-reversal authority subject to thresholds.
+
+The larger issue is the judgment framework. The current posture was described as heavily focused on whether the available links and evidence support the rebill. The desired model would also consider whether the customer is providing a reasonable explanation that should challenge the existing evidence or assumption.
+
+The transcript also referenced work to rethink dispute segmentation. Rebill-related calls can currently reach a large population of dispute voice agents. One concept is to route those calls to a smaller specialized group that can consistently explain what evidence could change the case and make better judgment calls.
+
+Several distinct rebill situations were discussed:
+
+Additional information may help the customer build the case and reach the correct outcome.
+
+The original decision may actually be wrong and should be reversed.
+
+The technical decision may be correct, but the company could consider a goodwill write-off.
+
+The decision may have been made correctly according to existing policy, but the policy itself may be wrong or outdated.
+
+Goodwill decisions were discussed as something that may need centralized rules rather than being driven by which individual customer gives the most compelling story.
+
+15. Patient-zero detection
+
+A major theme was the need to catch the first customer who reveals a new failure mode rather than waiting until enough customers complain for the pattern to become obvious.
+
+The Apple Pay and Vietnam example was used to illustrate the desired behavior. A frontline or Tier 2 agent might recognize that the facts do not make sense, even when existing policy says the transaction evidence is reliable. The case should continue escalating until somebody with enough context can investigate the underlying technical mechanism.
+
+The group also discussed situations where the customer can provide external evidence, such as flight information showing that they had already left a country before a transaction occurred. That evidence could justify correcting the individual customer outcome while separately escalating the underlying issue for deeper analytical review.
+
+16. From one-off resolution to systemic change
+
+A core design principle is that the squad should not make the same exception indefinitely without triggering broader review.
+
+An immediate customer decision should feed a second layer of analytical review whenever the case may represent something more than an isolated anomaly.
+
+Repeated exceptions should eventually force an explicit conclusion. The meeting described three broad outcomes:
+
+The exception was wrong. Agents should be told not to repeat it and should receive the context for why.
+
+The exception was right. Policy or process should be changed so the exception is no longer necessary.
+
+The exception was right, but the policy change cannot be prioritized immediately. In that case, the exception may continue temporarily until a systemic fix is available.
+
+For the third category, the group suggested converting the issue into a Search & Rescue mission so Capital One can proactively detect and fix affected customers instead of waiting for each customer to discover and report the problem.
+
+17. Search & Rescue reuse
+
+The group recognized that much of the desired downstream machinery already exists in Search & Rescue.
+
+Search & Rescue already takes identified patterns and sends cases into a review process.
+
+It includes analytical and operational collaboration.
+
+It can operate on a same-day basis in some situations.
+
+The key difference is where the signal originates. Search & Rescue begins with problems already identified in data, while this project also needs to accept anomalies surfaced directly from customer interactions and agent judgment.
+
+The meeting therefore treated the existing Search & Rescue processing mechanism as potentially reusable, while identifying the new intake and detection funnel as the larger incremental problem.
+
+18. Analytics and leading indicators
+
+The meeting explicitly noted that complaint-outcome review is a lagging indicator and should not be the only way to detect a systemic issue.
+
+The group wanted contextual and leading data to be available while individual cases are being reviewed. In the Apple Pay example, a spike in incoming fraud rates for a particular payment motion could materially change how a single strange complaint is interpreted.
+
+The group also discussed automatically assembling context around each decision so reviewers can quickly see whether deeper investigation is warranted.
+
+The specific analytical feature set was not finalized.
+
+The desired output is a fast way to distinguish isolated cases from signals that may represent a broader pattern.
+
+19. Scorecard and monitoring
+
+The group stated that delegated judgment cannot simply be rolled out without monitoring decision quality.
+
+A report card or scorecard is required to identify good and bad decisions and to detect unbounded or problematic decisioning. The Linker model was referenced as an example of this type of quality review.
+
+The scorecard serves two purposes: it controls the risk of delegated authority, and it creates the learning mechanism needed to convert repeated judgment calls into clearer policy, guidance, automation, and lower-level authority over time.
+
+20. Pilot options
+
+The meeting explicitly framed two fundamentally different ways to launch the MVP.
+
+20.1 High-judgment or over-engineered pilot
+
+Use more experienced people and multi-disciplinary expertise.
+
+Work a smaller number of cases.
+
+Potentially operate during limited hours rather than 24/7.
+
+Maximize the probability of high-quality initial decisions.
+
+This would resemble the current senior Slack escalation model but capture the customer earlier in the funnel.
+
+A roughly six-week, limited-hours pilot using experienced resources was discussed as an example.
+
+20.2 Lower-judgment or under-engineered but more scalable pilot
+
+Allow a broader or more junior population to handle carefully bounded cases.
+
+Accept that decision quality may initially be lower.
+
+Use strict guardrails so that incorrect decisions cannot become catastrophic.
+
+Observe where errors occur, then tighten rules or escalate the decisions that prove too risky.
+
+Near the end of the meeting, the group said it liked presenting both choices and would nudge leadership toward the second approach while still building a version of each option.
+
+The stated rationale for the scale-first approach was that an overly quality-focused pilot could become impossible to scale because the organization never learns where it can safely delegate judgment. A contained pilot can deliberately discover the real decision boundary.
+
+21. Risk bounding
+
+The discussion did not support unrestricted agent authority. The proposed approach was to constrain both the cases entering the pilot and the actions available to the decision maker.
+
+Wrong decisions should be possible to detect and review through backend governance.
+
+Some restriction-related decisions may be reversible later, although any customer activity that occurs in the interim cannot simply be undone.
+
+Time sensitivity and risk should be treated as separate dimensions rather than assuming the most urgent case is automatically the safest or riskiest.
+
+The examples discussed suggest that a customer trying to spend is highly time-sensitive but may have risk that can be bounded through narrow actions; a customer trying to become or activate as a customer can involve high risk but may be somewhat less time-sensitive; and a fraud or dispute outcome review may be less urgent with more explicit dollar exposure.
+
+22. Legal, compliance and governance
+
+Formal launch governance will be required.
+
+One speaker had already raised the concept with Legal and Compliance, who expressed concern about disparate treatment. The example discussed was that if customers from one geography are more likely to call, complain, or push for escalation, a discretionary exception process could unintentionally produce different treatment by geography.
+
+The group also expects that some form of credit governance may be required depending on the actions ultimately permitted.
+
+The exact governance path was not finalized in the session.
+
+23. Existing models to reuse
+
+23.1 Next-generation Linkers
+
+Prior next-generation Linker work was described as contemplating multiple levels of Linker authority, with increasing judgment and accountability. The group believed that historical design could inform the present authority-tier model.
+
+23.2 FDIR
+
+FDIR was repeatedly identified as already possessing judgment and scale for certain post-case and rebill decisions. One possible future state is to expand or specialize FDIR rather than create an entirely separate permanent organization.
+
+23.3 Famous floor supervisors
+
+Famous floor supervisors were identified as potentially important for real-time customer situations because they already sit close to the live customer interaction and were described as having greater access or capabilities than FDIR agents in some areas.
+
+23.4 Search & Rescue
+
+Search & Rescue provides an existing model for analytics, case queues, cross-functional collaboration and proactive remediation once a pattern has been identified.
+
+24. Explicit workstreams and asks
+
+24.1 Operations staffing and operating model
+
+Determine which existing populations have sufficient expertise and judgment to handle the pilot.
+
+Estimate how many such people can be assembled.
+
+Separate the judgment question from the access question; the transcript states that access can be solved, while identifying the right judgment population is the first problem.
+
+Ownership discussed: broadly assigned to Operations.
+
+24.2 Eligible population and data sizing
+
+Analyze the roughly 1,000-case pool and determine which cases are actually suitable for this process rather than assuming all of them belong.
+
+Estimate demand and compare it with operational supply.
+
+Ownership discussed: Carson and Mihir were identified to begin cutting down the roughly 1,000 population.
+
+24.3 Compare the roughly 1,000 and roughly 36,000 populations
+
+Do not limit the analysis to FDIR.
+
+Also examine the larger Famous or Tier 2 population because the relevant target population may exist there or in the overlap between the two.
+
+The transcript explicitly says to let Mihir run with both the roughly 1,000 and the roughly 36,000 populations.
+
+24.4 Funnel redesign
+
+Assess whether any short-run changes are needed to improve which cases enter the special process.
+
+Separately design the longer-run funnel, including whether a new explicit this-does-not-make-sense trigger or button is needed.
+
+No definitive owner was established in the transcript.
+
+24.5 Launch, legal and compliance governance
+
+Determine the formal launch-governance path.
+
+Address disparate-treatment and related Legal or Compliance concerns.
+
+One speaker volunteered to follow up with launch-related stakeholders, but the transcript does not unambiguously identify the speaker by name.
+
+24.6 Credit governance
+
+Determine what credit-governance review is required based on the decisions and account actions the pilot would permit.
+
+Carson and his team were identified as likely experts on this question.
+
+24.7 Complaints-product and system changes
+
+Determine what changes would be required in the relevant Tier 2 complaints tooling or process and how long those changes would take.
+
+Leslie and Ellie were mentioned initially.
+
+Emily clarified that if the starting point is Tier 2, the complaints product team is the relevant group and that she had already raised the topic with them.
+
+24.8 Action inventory and technical feasibility
+
+Enumerate the actual in-the-moment actions that decision makers would need to take.
+
+Examples include temporary spending authority, restriction or authentication actions, and rebill reversal.
+
+Determine whether those actions are technically possible today and what new plumbing would be required.
+
+Mihir was mentioned as potentially being a link into this work, although the exact ownership language in the transcript is imperfect.
+
+24.9 Integrated design and deck
+
+Build slides showing the emerging process, major decision points, and required work.
+
+The meeting organizer said this deck had already been started.
+
+24.10 Next working session
+
+Use longer working sessions rather than relying on short 25-minute check-ins.
+
+Put material on paper before the session, then use meeting time to react and iterate.
+
+Align in Slack on what each participant will bring so the next agenda can be structured around concrete outputs.
+
+The organizer said an admin would schedule another session for the group.
+
+25. Unresolved questions
+
+What is the correct eligible population: FDIR, the broader Tier 2 or Famous pool, an overlap, or another screened population?
+
+Which existing population should actually staff the pilot: FDIR, Famous floor supervisors, Linker-like agents, a multi-disciplinary squad, a new super-agent population, or a hybrid?
+
+What hours of coverage are required initially, and what SLA is appropriate by case type?
+
+Which authority tiers should exist, and what dollar, fraud, credit, reputational, or operational thresholds should govern them?
+
+Which actions are technically possible today, especially for fine-grained temporary spending or restriction relief?
+
+What short-term funnel change, if any, is needed before launch?
+
+How should decision quality be scored and reviewed?
+
+Which cases require automatic analytical escalation?
+
+How should repeated exceptions hand off into policy, intent, product, or Search & Rescue?
+
+What launch, Legal, Compliance, and credit-governance approvals are required?
+
+26. End-to-end future-state flow
+
+The components discussed in the meeting collectively imply the following end-to-end model:
+
+1. A customer hits an apparently unreasonable, unintended, or impossible outcome.
+
+2. A frontline or Tier 2 agent identifies the issue, or analytics surfaces it through another signal.
+
+3. A screened subset is routed rapidly into a special decisioning path.
+
+4. An empowered agent or cross-functional squad uses broader data, expertise and judgment to determine the immediate customer action.
+
+5. The decision and rationale are captured.
+
+6. Cases with broader signal receive deeper analytical review.
+
+7. Repeated patterns become case law, new policy, new process, new guidance, tooling changes, or Search & Rescue missions.
+
+8. Decision authority and tooling are progressively pushed downward into a scalable operating population so fewer cases require senior cross-functional intervention.
+
+27. Bottom line
+
+The project is not simply to create an escalation team. The factual scope established in the meeting is to build a new intervention system for Fraud and Disputes that catches cases where normal policy or process may be producing a bad customer outcome; identifies the right cases earlier; routes them to people with sufficient data, judgment and authority; resolves urgent problems quickly enough to matter; learns from every exception; detects repeated or systemic problems; and converts those learnings into scalable agent authority, policy changes, tooling changes, or proactive Search & Rescue.
+
+The first pilot still requires population sizing, staffing design, decision-authority and action definition, technical feasibility work, and governance before the operating model is finalized.
+
+Source note
+
+This summary is based only on the September 11 working-session transcript supplied with the project. It preserves the factual content of that source and does not add external research or unsupported assumptions. Where the transcript itself left ownership, sizing, or design decisions unresolved, this document keeps those points unresolved rather than inferring an answer.
